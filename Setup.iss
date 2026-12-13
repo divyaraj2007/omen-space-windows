@@ -2,7 +2,7 @@
 AppName=OmenSpace
 AppVersion=1.0.0
 AppPublisher=OmenSpace Open Source Project
-AppPublisherURL=https://github.com/yeyil
+AppPublisherURL=https://github.com/omenspace/omen-space-windows
 DefaultDirName={autopf}\OmenSpace
 DefaultGroupName=OmenSpace
 UninstallDisplayIcon={app}\OmenSpace.App.exe
