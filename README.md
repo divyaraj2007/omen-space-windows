@@ -38,7 +38,7 @@
 ### Building from Source
 1. Clone the repository:
    ```bash
-   git clone https://github.com/your-username/omen-space-windows.git
+   git clone https://github.com/omenspace/omen-space-windows.git
    ```
 2. Navigate to the project root and build the solution:
    ```bash
