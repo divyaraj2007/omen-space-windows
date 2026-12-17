@@ -15,20 +15,14 @@ public sealed partial class MainWindow : Window
 
     public MainWindow(string? initialPage = null)
     {
-        System.IO.File.AppendAllText(@"C:\Users\victus\Documents\omen-space-windows\trace.txt", "MainWindow Constructor Start\n");
         try
         {
-            System.IO.File.AppendAllText(@"C:\Users\victus\Documents\omen-space-windows\trace.txt", "InitializeComponent Start\n");
             this.InitializeComponent();
-            System.IO.File.AppendAllText(@"C:\Users\victus\Documents\omen-space-windows\trace.txt", "InitializeComponent End\n");
 
-            System.IO.File.AppendAllText(@"C:\Users\victus\Documents\omen-space-windows\trace.txt", "ExtendsContentIntoTitleBar = true\n");
             ExtendsContentIntoTitleBar = true;
-            System.IO.File.AppendAllText(@"C:\Users\victus\Documents\omen-space-windows\trace.txt", "SetTitleBar Start\n");
             SetTitleBar(AppTitleBar);
 
-            System.IO.File.AppendAllText(@"C:\Users\victus\Documents\omen-space-windows\trace.txt", "SetIcon Start\n");
-            AppWindow.SetIcon("icons\\omen-space.ico");
+            AppWindow.SetIcon(System.IO.Path.Combine(AppContext.BaseDirectory, "icons", "omen-space.ico"));
 
             IntPtr hWnd = WinRT.Interop.WindowNative.GetWindowHandle(this);
             double dpiScale = GetDpiForWindow(hWnd) / 96.0;
@@ -43,10 +37,8 @@ public sealed partial class MainWindow : Window
             int y = workArea.Y + (workArea.Height - height) / 2;
             AppWindow.Move(new Windows.Graphics.PointInt32(x, y));
 
-            System.IO.File.AppendAllText(@"C:\Users\victus\Documents\omen-space-windows\trace.txt", "Navigating to PerformancePage\n");
             NavView.SelectedItem = NavView.MenuItems[0];
             NavFrame.Navigate(typeof(PerformancePage));
-            System.IO.File.AppendAllText(@"C:\Users\victus\Documents\omen-space-windows\trace.txt", "NavFrame navigated\n");
 
             if (App.IpcClient != null)
             {
@@ -69,7 +61,7 @@ public sealed partial class MainWindow : Window
         }
         catch (System.Exception ex)
         {
-            System.IO.File.WriteAllText(@"C:\Users\victus\Documents\omen-space-windows\crash_dump.txt", "MainWindow Crash:\n" + ex.ToString());
+            OmenSpace.Core.Services.Logger.LogInfo("MainWindow Crash:\n" + ex.ToString());
             throw;
         }
     }
